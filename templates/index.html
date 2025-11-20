@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather-Easy tutorials</title>
+    <link rel="stylesheet" href="{% static 'weather.css' %}">
+</head>
+
+<body>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="card">
+
+        <!-- Search Bar -->
+        <div class="header">
+            <div class="search_box">
+                <input type="text" placeholder="City" id="searchInput" name="city" required>
+            </div>
+
+            <div class="search_button">
+                <button type="submit" id="search-btn" class="search_button">
+                    <img src="{% static 'weather-app-img/images/search.png' %}" alt="search button">
+                </button>
+            </div>
+        </div>
+
+         {% if data %}
+        <!-- Dynamic Weather Icon -->
+        <div class="icon">
+            {% if show %}
+                <img src="{% static 'weather-app-img/images/' %}{{ icon }}" class="weather_img">
+            {% else %}
+                <img src="{% static 'weather-app-img/images/clear.png' %}" class="weather_img">
+            {% endif %}
+        </div>
+
+        <!-- City and Temperature -->
+        <div class="temperature_city">
+            <h2>{{ data.city }}, {{ data.country }}</h2>
+        </div>
+
+        <div class="temperature_city">
+            <h2>Temperature: {{ data.temp }}</h2>
+        </div>
+
+        <div class="Coordinate">
+            <h2>Coordinate: {{ data.coordinate }}</h2>
+        </div>
+
+        <!-- Humidity and Wind -->
+        <div class="humidity_wind">
+            <div class="humidity">
+                <img src="{% static 'weather-app-img/images/humidity.png' %}" alt="">
+                <div class="info">
+                    <p>Humidity: {{ data.humidity }}</p>
+                </div>
+            </div>
+
+            <div class="Wind">
+                <img src="{% static 'weather-app-img/images/wind.png' %}" alt="">
+                <div class="info">
+                    <p>Wind: {{ data.wind_speed }}</p>
+                </div>
+            </div>
+        </div>
+         {% endif %}
+    </div>
+
+</form>
+
+<script src="{% static 'weather.js' %}"></script>
+</body>
+</html>
