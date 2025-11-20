@@ -1,13 +1,29 @@
 from django.shortcuts import render
 import json
 import urllib.request
+import os
+from dotenv import load_dotenv
+
+# Load .env values
+load_dotenv()
 
 def index(request):
-    data={}
+    data = {}
     show = False
+
     if request.method == 'POST':
         city = request.POST['city']
-        url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid=9d874af616f73c89ac5e88e3aae7c24d"
+
+        # Get API key from environment variable
+        api_key = os.getenv("OPENWEATHER_API_KEY")
+
+        # (Optional): safety check if key missing
+        if not api_key:
+            return render(request, "index.html", {
+                "error": "API Key not found. Please set OPENWEATHER_API_KEY in your .env file."
+            })
+
+        url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}"
         res = urllib.request.urlopen(url).read()
         json_data = json.loads(res)
 
@@ -44,9 +60,9 @@ def index(request):
             "humidity": json_data['main']['humidity'],
             "wind_speed": f"{wind_kmh:.2f} km/h",
             "icon": icon,
-            "show":True
+            "show": True
         }
+
         show = True
 
-
-    return render(request, 'index.html', {"show": show,"data":data})
+    return render(request, 'index.html', {"show": show, "data": data})
